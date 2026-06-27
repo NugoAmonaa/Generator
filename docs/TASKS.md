@@ -59,10 +59,10 @@ development and kept in sync with `IMPLEMENTATION_LOG.md`.
 - [x] Commit inference module
 
 ## Phase 7 — Notebooks & Smoke Train
-- [ ] `data_and_training.ipynb` (load, define, train, save)
-- [ ] Smoke-train run (verify end-to-end, save artifacts)
-- [ ] `inference.ipynb` (generate_caption, demo, analysis)
-- [ ] Commit notebooks
+- [x] `data_and_training.ipynb` (load, define, train, save)
+- [x] Smoke-train run (verify end-to-end, save artifacts)
+- [x] `inference.ipynb` (generate_caption, demo, analysis)
+- [x] Commit notebooks
 
 ## Phase 8 — Finalization
 - [ ] Write README with run instructions

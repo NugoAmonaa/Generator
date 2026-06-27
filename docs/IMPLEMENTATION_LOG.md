@@ -98,3 +98,36 @@ Notes:
 Next task:
 - Phase 7: build `data_and_training.ipynb` and `inference.ipynb`, run a smoke-train, and
   save loadable artifacts.
+
+---
+
+## 2026-06-28 02:30
+
+Completed:
+- Phase 7 notebooks. `data_and_training.ipynb`: data loading + verification, vocabulary,
+  dataloader preview, model definition with parameter counts, training (with a
+  `SMOKE_TRAIN` toggle), loss/BLEU plots, and artifact saving. `inference.ipynb`: load
+  artifacts, the required `generate_caption(image_path, model)` demo, a grid of captions
+  on unseen test images, attention visualization, success/failure analysis, and corpus
+  metrics (BLEU-1..4, ROUGE-L, METEOR).
+- Ran the smoke-train via nbconvert (300 train images, 2 epochs, batch 16): train loss
+  5.23 -> 4.62, val loss 4.63 -> 4.31, val BLEU-4 0.005 -> 0.078. Saved `vocab.pkl`,
+  `best_model.pth`, `last_model.pth`, `final_model.pth`.
+- Executed `inference.ipynb` end to end: captions generated for unseen images, attention
+  maps rendered, metrics computed (BLEU-4 0.108, ROUGE-L 0.375, METEOR 0.242 on a 60-image
+  test sample with the smoke model).
+- Made `load_checkpoint` future-proof (`weights_only=False`) since checkpoints store a
+  config dict.
+
+Files changed:
+- notebooks/data_and_training.ipynb
+- notebooks/inference.ipynb
+- src/utils.py
+
+Notes:
+- Smoke-train vocabulary is small (built from the 300-image subset), so captions contain
+  `<unk>` tokens; this resolves with a full training run (`SMOKE_TRAIN = False`).
+
+Next task:
+- Phase 8: write the README with run instructions, final QA against the assignment
+  checklist, and sync the documentation.

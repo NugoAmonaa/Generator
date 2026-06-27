@@ -71,7 +71,8 @@ def load_checkpoint(
     map_location: Optional[str] = None,
 ) -> Dict:
     """Load a checkpoint into the model (and optimizer if provided)."""
-    state = torch.load(path, map_location=map_location)
+    # weights_only=False because checkpoints also store a config dict (not just tensors).
+    state = torch.load(path, map_location=map_location, weights_only=False)
     model.encoder.load_state_dict(state["encoder_state_dict"])
     model.decoder.load_state_dict(state["decoder_state_dict"])
     if optimizer is not None and state.get("optimizer_state_dict") is not None:
