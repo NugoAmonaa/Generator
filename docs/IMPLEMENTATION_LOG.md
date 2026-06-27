@@ -35,3 +35,30 @@ Notes:
 Next task:
 - Phase 2: create the project structure (`src/`, `notebooks/`, `outputs/`),
   `requirements.txt`, `.gitignore`, and `src/config.py`.
+
+---
+
+## 2026-06-28 01:35
+
+Completed:
+- Phase 2 project scaffolding: `src/` package with `data/` and `models/` subpackages,
+  `requirements.txt`, and `.gitignore` (created in Phase 1).
+- Implemented `src/config.py` with a `Config` dataclass centralizing all paths, model
+  dimensions, and hyperparameters, plus `resolve_device()` and `ensure_dirs()` helpers.
+- Verified config imports and resolves device (CPU until CUDA PyTorch is installed) and
+  that `caption_data/Images/` is detected.
+
+Files changed:
+- requirements.txt
+- src/__init__.py
+- src/config.py
+- src/data/__init__.py
+- src/models/__init__.py
+
+Notes:
+- `num_workers` defaults to 0 for Windows/notebook safety.
+- `use_amp` enables mixed precision when CUDA is present to fit the 6 GB GPU.
+
+Next task:
+- Phase 3: implement the data pipeline (caption preprocessing + split, vocabulary,
+  CaptionDataset, transforms, and DataLoader collate).

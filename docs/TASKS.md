@@ -18,11 +18,11 @@ development and kept in sync with `IMPLEMENTATION_LOG.md`.
 - [x] First commit (planning docs)
 
 ## Phase 2 — Project Setup
-- [ ] Create project folder structure (`src/`, `notebooks/`, `outputs/`)
-- [ ] Write `requirements.txt`
-- [ ] Write `.gitignore`
-- [ ] Implement `src/config.py`
-- [ ] Commit project scaffolding
+- [x] Create project folder structure (`src/`, `notebooks/`, `outputs/`)
+- [x] Write `requirements.txt`
+- [x] Write `.gitignore`
+- [x] Implement `src/config.py`
+- [x] Commit project scaffolding
 
 ## Phase 3 — Data Pipeline
 - [ ] Caption preprocessing (clean text, lowercase, punctuation)

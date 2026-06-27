@@ -1,0 +1,22 @@
+# Core deep learning
+# For CUDA, install torch/torchvision from https://pytorch.org/get-started/locally/
+# e.g. (CUDA 12.1):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.2
+torchvision>=0.17
+
+# Numerics / imaging
+numpy>=1.26
+Pillow>=10.0
+
+# NLP and metrics
+nltk>=3.8
+rouge-score>=0.1.2
+
+# Utilities
+tqdm>=4.66
+matplotlib>=3.8
+
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.29
