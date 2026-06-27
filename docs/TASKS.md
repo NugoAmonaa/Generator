@@ -25,38 +25,38 @@ development and kept in sync with `IMPLEMENTATION_LOG.md`.
 - [x] Commit project scaffolding
 
 ## Phase 3 — Data Pipeline
-- [ ] Caption preprocessing (clean text, lowercase, punctuation)
-- [ ] Image-based train/val/test split
-- [ ] Verify image-caption mapping
-- [ ] Build vocabulary (min frequency, special tokens)
-- [ ] Tokenizer (encode / decode)
-- [ ] `CaptionDataset` class
-- [ ] Image transforms / preprocessing
-- [ ] DataLoader + collate function
-- [ ] Commit data pipeline
+- [x] Caption preprocessing (clean text, lowercase, punctuation)
+- [x] Image-based train/val/test split
+- [x] Verify image-caption mapping
+- [x] Build vocabulary (min frequency, special tokens)
+- [x] Tokenizer (encode / decode)
+- [x] `CaptionDataset` class
+- [x] Image transforms / preprocessing
+- [x] DataLoader + collate function
+- [x] Commit data pipeline
 
 ## Phase 4 — Model
-- [ ] CNN encoder (ResNet)
-- [ ] Bahdanau attention
-- [ ] LSTM decoder
-- [ ] Full caption model wrapper
-- [ ] Overfit-a-tiny-batch sanity check
-- [ ] Commit model components
+- [x] CNN encoder (ResNet)
+- [x] Bahdanau attention
+- [x] LSTM decoder
+- [x] Full caption model wrapper
+- [x] Overfit-a-tiny-batch sanity check
+- [x] Commit model components
 
 ## Phase 5 — Training
-- [ ] Training loop (teacher forcing, loss)
-- [ ] Validation loop
-- [ ] Metrics (BLEU-1..4, ROUGE-L, optional METEOR)
-- [ ] Checkpoint saving / loading
-- [ ] Early stopping
-- [ ] Attention visualization utility
-- [ ] Commit training pipeline
+- [x] Training loop (teacher forcing, loss)
+- [x] Validation loop
+- [x] Metrics (BLEU-1..4, ROUGE-L, optional METEOR)
+- [x] Checkpoint saving / loading
+- [x] Early stopping
+- [x] Attention visualization utility
+- [x] Commit training pipeline
 
 ## Phase 6 — Inference
-- [ ] `generate_caption(image_path, model) -> str`
-- [ ] Greedy decoding
-- [ ] Beam search decoding
-- [ ] Commit inference module
+- [x] `generate_caption(image_path, model) -> str`
+- [x] Greedy decoding
+- [x] Beam search decoding
+- [x] Commit inference module
 
 ## Phase 7 — Notebooks & Smoke Train
 - [ ] `data_and_training.ipynb` (load, define, train, save)

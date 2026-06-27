@@ -62,3 +62,39 @@ Notes:
 Next task:
 - Phase 3: implement the data pipeline (caption preprocessing + split, vocabulary,
   CaptionDataset, transforms, and DataLoader collate).
+
+---
+
+## 2026-06-28 02:00
+
+Completed:
+- Phase 3 data pipeline: `preprocess.py` (clean/tokenize captions, verify mapping,
+  image-level split -> 6473/809/809), `vocabulary.py` (freq-thresholded vocab,
+  encode/decode, pickle), and `dataset.py` (`CaptionDataset`, train/eval transforms,
+  length-sorted padding `collate_fn`).
+- Phase 4 model: `encoder.py` (pretrained ResNet-50 -> 14x14x2048 annotations),
+  `attention.py` (Bahdanau additive attention), `decoder.py` (LSTM decoder with
+  attention, gating scalar, teacher forcing), and `caption_model.py` (full wrapper).
+- Phase 5 training: `train.py` (`train_one_epoch`, `validate`, `evaluate_bleu`,
+  `run_training` with early stopping + checkpointing + AMP), `evaluate.py` (BLEU-1..4,
+  ROUGE-L, optional METEOR), and `utils.py` (seed, AverageMeter, checkpoint I/O, JSON
+  logging, attention visualization).
+- Phase 6 inference: `inference.py` with `generate_caption(image_path, model)`, greedy
+  and beam-search decoding (length-normalized).
+- Installed CUDA PyTorch 2.5.1+cu121; verified the RTX 3060 is detected.
+- Ran an end-to-end smoke test on a tiny batch: data -> forward -> loss -> backward ->
+  greedy/beam decode all succeed on GPU.
+
+Files changed:
+- src/data/dataset.py
+- src/models/encoder.py, attention.py, decoder.py, caption_model.py
+- src/train.py, src/evaluate.py, src/inference.py, src/utils.py
+
+Notes:
+- Loss combines packed cross-entropy with doubly-stochastic attention regularization.
+- Untrained decode output is gibberish (expected); correctness verified by shapes,
+  successful backward pass, and working decoders.
+
+Next task:
+- Phase 7: build `data_and_training.ipynb` and `inference.ipynb`, run a smoke-train, and
+  save loadable artifacts.
