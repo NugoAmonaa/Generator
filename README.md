@@ -82,7 +82,28 @@ pip install torch torchvision
 pip install -r requirements.txt
 ```
 
-## How to Run
+## Quick Start (`run.py`)
+
+A single command-line entry point wraps the whole workflow:
+
+```bash
+# Fast smoke-train (small subset) to verify everything works
+python run.py train --smoke
+
+# Full training (all images, early stopping)
+python run.py train --epochs 20 --batch-size 32
+
+# Caption a single image
+python run.py caption caption_data/Images/1000268201_693b08cb0e.jpg
+
+# Evaluate on the test split
+python run.py evaluate --num-images 200
+```
+
+The notebooks below provide the same functionality with visualizations and are the
+graded deliverables.
+
+## How to Run (Notebooks)
 
 ### 1. Train (Notebook 1)
 
