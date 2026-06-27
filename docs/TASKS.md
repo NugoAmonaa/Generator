@@ -65,8 +65,8 @@ development and kept in sync with `IMPLEMENTATION_LOG.md`.
 - [x] Commit notebooks
 
 ## Phase 8 — Finalization
-- [ ] Write README with run instructions
-- [ ] Final QA against assignment checklist
-- [ ] Sync TASKS.md and IMPLEMENTATION_LOG.md
-- [ ] Cleanup
-- [ ] Final commit
+- [x] Write README with run instructions
+- [x] Final QA against assignment checklist
+- [x] Sync TASKS.md and IMPLEMENTATION_LOG.md
+- [x] Cleanup
+- [x] Final commit

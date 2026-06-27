@@ -131,3 +131,39 @@ Notes:
 Next task:
 - Phase 8: write the README with run instructions, final QA against the assignment
   checklist, and sync the documentation.
+
+---
+
+## 2026-06-28 02:45
+
+Completed:
+- Phase 8 finalization. Wrote `README.md` with project overview, structure, dataset
+  setup, environment/installation steps, how to train (smoke vs full), how to run
+  inference (including the `generate_caption` usage snippet), configuration, and
+  evaluation notes.
+- Final QA against the assignment checklist (all items satisfied):
+  - Image-captioning system (image in -> sentence out): yes.
+  - Uses the provided Flickr8k dataset: yes (8,091 images, 5 captions each).
+  - Neural sequence generation conditioned on visual input: ResNet encoder + attention
+    + LSTM decoder.
+  - Notebook 1 (`data_and_training.ipynb`): data loading, model definition, training with
+    loss progression, artifact saving - all present and executed.
+  - Notebook 2 (`inference.ipynb`): `generate_caption(image_path, model) -> str`, demo on
+    unseen images, success + failure analysis - all present and executed.
+  - README + run instructions: present.
+  - Incremental Git history with meaningful commits: yes.
+  - Train-from-scratch and load-for-inference verified via the smoke-train + inference run.
+- Verified all `src` modules import cleanly and there are no linter errors.
+
+Files changed:
+- README.md
+- docs/TASKS.md
+- docs/IMPLEMENTATION_LOG.md
+
+Notes:
+- The committed artifacts are from the smoke-train; set `SMOKE_TRAIN = False` for a full
+  run to obtain fluent captions and stronger metrics.
+
+Next task:
+- None. Project deliverables complete. Optional: run full training and fill in
+  `FINAL_REPORT_TEMPLATE.md` with final numbers.
