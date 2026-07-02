@@ -1,15 +1,17 @@
 # Dataset (large; not committed)
 caption_data/Images/
+caption_data/captions.txt
 *.zip
+
+# Model weights (large; exceed GitHub's 100MB limit)
+*.pth
+*.pt
+*.ckpt
+*.safetensors
 
 # Assignment artifacts
 *.pdf
 
-# Model outputs / artifacts
-outputs/
-*.pth
-*.pt
-*.pkl
 
 # Python
 __pycache__/
