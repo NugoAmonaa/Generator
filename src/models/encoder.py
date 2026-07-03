@@ -21,7 +21,7 @@ class Encoder(nn.Module):
         self.encoded_image_size = cfg.encoded_image_size
 
         backbone = self._build_backbone(cfg.encoder_backbone)
-        # Drop the final avgpool and fc layers; keep the conv trunk.
+        # Drop the final avgpool and fc layers; keep the convolutional trunk.
         modules = list(backbone.children())[:-2]
         self.resnet = nn.Sequential(*modules)
         self.adaptive_pool = nn.AdaptiveAvgPool2d(
@@ -55,11 +55,11 @@ class Encoder(nn.Module):
         ``(B, num_pixels, encoder_dim)`` annotation vectors, where
         ``num_pixels = encoded_image_size ** 2``.
         """
-        feats = self.resnet(images)            # (B, C, h, w)
-        feats = self.adaptive_pool(feats)      # (B, C, gs, gs)
+        feats = self.resnet(images)
+        feats = self.adaptive_pool(feats)
         b, c, h, w = feats.size()
-        feats = feats.permute(0, 2, 3, 1)      # (B, gs, gs, C)
-        feats = feats.reshape(b, h * w, c)     # (B, num_pixels, C)
+        feats = feats.permute(0, 2, 3, 1)
+        feats = feats.reshape(b, h * w, c)
         return feats
 
     def fine_tune(self, fine_tune: bool = True) -> None:
@@ -67,7 +67,6 @@ class Encoder(nn.Module):
         for p in self.resnet.parameters():
             p.requires_grad = False
         if fine_tune:
-            # Unfreeze the last block(s) only (children index >= 5 -> layer2..layer4).
             for child in list(self.resnet.children())[5:]:
                 for p in child.parameters():
                     p.requires_grad = True

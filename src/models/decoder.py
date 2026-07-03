@@ -30,7 +30,6 @@ class DecoderWithAttention(nn.Module):
         )
         self.init_h = nn.Linear(cfg.encoder_dim, cfg.decoder_dim)
         self.init_c = nn.Linear(cfg.encoder_dim, cfg.decoder_dim)
-        # Gating scalar on the context vector (the "beta" gate from the paper).
         self.f_beta = nn.Linear(cfg.decoder_dim, cfg.encoder_dim)
         self.sigmoid = nn.Sigmoid()
         self.fc = nn.Linear(cfg.decoder_dim, vocab_size)
@@ -43,7 +42,7 @@ class DecoderWithAttention(nn.Module):
         self.fc.weight.data.uniform_(-0.1, 0.1)
 
     def init_hidden_state(self, encoder_out: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        mean = encoder_out.mean(dim=1)  # (B, encoder_dim)
+        mean = encoder_out.mean(dim=1)
         h = self.init_h(mean)
         c = self.init_c(mean)
         return h, c
@@ -60,11 +59,11 @@ class DecoderWithAttention(nn.Module):
         Returns ``(logits, alpha, h, c)``.
         """
         context, alpha = self.attention(encoder_out, h)
-        gate = self.sigmoid(self.f_beta(h))         # (B, encoder_dim)
+        gate = self.sigmoid(self.f_beta(h))
         context = gate * context
         lstm_input = torch.cat([embeddings, context], dim=1)
         h, c = self.decode_step(lstm_input, (h, c))
-        logits = self.fc(self.dropout(h))           # (B, vocab_size)
+        logits = self.fc(self.dropout(h))
         return logits, alpha, h, c
 
     def forward(
@@ -88,15 +87,15 @@ class DecoderWithAttention(nn.Module):
         """
         batch_size = encoder_out.size(0)
 
-        # Sort by decreasing length (the collate_fn already does this, but be safe).
+        # The collate_fn already sorts by length, but re-sort here to be safe.
         caption_lengths, sort_ind = caption_lengths.sort(dim=0, descending=True)
         encoder_out = encoder_out[sort_ind]
         encoded_captions = encoded_captions[sort_ind]
 
-        embeddings = self.embedding(encoded_captions)  # (B, T, embed_dim)
+        embeddings = self.embedding(encoded_captions)
         h, c = self.init_hidden_state(encoder_out)
 
-        # We do not decode at the <end> position, so subtract 1.
+        # Nothing is decoded at the <end> position, so drop one step.
         decode_lengths = (caption_lengths - 1).tolist()
         max_len = max(decode_lengths)
         num_pixels = encoder_out.size(1)
@@ -105,7 +104,6 @@ class DecoderWithAttention(nn.Module):
         alphas = encoder_out.new_zeros(batch_size, max_len, num_pixels)
 
         for t in range(max_len):
-            # Only process samples whose caption is still being generated at step t.
             batch_t = sum(l > t for l in decode_lengths)
             logits, alpha, h_t, c_t = self.step(
                 embeddings[:batch_t, t, :],

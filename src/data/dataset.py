@@ -70,9 +70,8 @@ class CaptionDataset(Dataset):
         self.images_dir = cfg.images_dir
         self.transform = transform if transform is not None else get_transform(cfg, train)
 
-        # Flatten to (image, caption_tokens) pairs.
         self.samples: List[Tuple[str, List[str]]] = []
-        max_len = cfg.max_caption_length - 2  # reserve <start>/<end>
+        max_len = cfg.max_caption_length - 2  # leave room for <start>/<end>
         for img in image_ids:
             for tokens in image_to_caps.get(img, []):
                 self.samples.append((img, tokens[:max_len]))
@@ -89,7 +88,6 @@ class CaptionDataset(Dataset):
         caption = torch.tensor(self.vocab.numericalize(tokens), dtype=torch.long)
         return image, caption, caption.size(0)
 
-    # ----------------------------------------------------------- references
     def references_by_image(self) -> Dict[str, List[List[str]]]:
         """Return the set of reference captions per image (for BLEU/ROUGE)."""
         refs: Dict[str, List[List[str]]] = {}
@@ -104,7 +102,7 @@ def make_collate_fn(pad_idx: int):
     def collate_fn(
         batch: List[Tuple[torch.Tensor, torch.Tensor, int]]
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        # Sort by caption length (descending) for pack_padded_sequence.
+        # pack_padded_sequence needs the batch sorted by descending length.
         batch = sorted(batch, key=lambda x: x[2], reverse=True)
         images, captions, lengths = zip(*batch)
 

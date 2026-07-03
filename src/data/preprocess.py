@@ -19,7 +19,6 @@ from typing import Dict, List, Tuple
 
 from ..config import Config, config
 
-# Keep only letters and apostrophes; everything else becomes a separator.
 _NON_WORD = re.compile(r"[^a-z']+")
 
 
@@ -46,7 +45,7 @@ def load_captions(captions_file: str) -> Dict[str, List[List[str]]]:
     with open(captions_file, "r", encoding="utf-8") as f:
         reader = csv.reader(f)
         header = next(reader, None)
-        # If the first row is not the expected header, treat it as data.
+        # If the first row is not the "image,caption" header, treat it as data.
         if header is not None and not (
             len(header) >= 2 and header[0].strip().lower() == "image"
         ):
@@ -61,13 +60,12 @@ def _ingest_row(row: List[str], image_to_caps: Dict[str, List[List[str]]]) -> No
     if not row:
         return
     if len(row) == 1:
-        # Fallback: split on first comma manually.
         if "," not in row[0]:
             return
         image, caption = row[0].split(",", 1)
     else:
         image = row[0]
-        caption = ",".join(row[1:])  # rejoin any commas inside the caption
+        caption = ",".join(row[1:])
     image = image.strip()
     tokens = clean_caption(caption)
     if image and tokens:

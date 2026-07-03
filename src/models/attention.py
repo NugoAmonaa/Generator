@@ -32,10 +32,10 @@ class BahdanauAttention(nn.Module):
         context: ``(B, encoder_dim)`` attended image features.
         alpha:   ``(B, num_pixels)`` attention weights (sum to 1 per sample).
         """
-        att1 = self.encoder_att(encoder_out)            # (B, num_pixels, attn_dim)
-        att2 = self.decoder_att(decoder_hidden)         # (B, attn_dim)
-        att = self.full_att(self.relu(att1 + att2.unsqueeze(1)))  # (B, num_pixels, 1)
-        att = att.squeeze(2)                            # (B, num_pixels)
-        alpha = self.softmax(att)                       # (B, num_pixels)
-        context = (encoder_out * alpha.unsqueeze(2)).sum(dim=1)  # (B, encoder_dim)
+        att1 = self.encoder_att(encoder_out)
+        att2 = self.decoder_att(decoder_hidden)
+        att = self.full_att(self.relu(att1 + att2.unsqueeze(1)))
+        att = att.squeeze(2)
+        alpha = self.softmax(att)
+        context = (encoder_out * alpha.unsqueeze(2)).sum(dim=1)
         return context, alpha

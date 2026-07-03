@@ -27,13 +27,11 @@ class Vocabulary:
         self.end_token = end_token
         self.unk_token = unk_token
 
-        # Fixed-index special tokens.
         self.word2idx: Dict[str, int] = {}
         self.idx2word: Dict[int, str] = {}
         for tok in (pad_token, start_token, end_token, unk_token):
             self._add_word(tok)
 
-    # ------------------------------------------------------------------ build
     def _add_word(self, word: str) -> int:
         if word not in self.word2idx:
             idx = len(self.word2idx)
@@ -54,7 +52,6 @@ class Vocabulary:
                 vocab._add_word(word)
         return vocab
 
-    # ----------------------------------------------------------- convenience
     @property
     def pad_idx(self) -> int:
         return self.word2idx[self.pad_token]
@@ -74,7 +71,6 @@ class Vocabulary:
     def __len__(self) -> int:
         return len(self.word2idx)
 
-    # ------------------------------------------------------------ tokenizing
     def encode(self, tokens: List[str]) -> List[int]:
         """Map word tokens to ids (unknown -> <unk>), without special wrapping."""
         unk = self.unk_idx
@@ -94,7 +90,6 @@ class Vocabulary:
             words.append(self.idx2word.get(int(i), self.unk_token))
         return " ".join(words)
 
-    # ----------------------------------------------------------- persistence
     def save(self, path: str) -> None:
         with open(path, "wb") as f:
             pickle.dump(self, f)

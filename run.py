@@ -30,7 +30,6 @@ if PROJECT_ROOT not in sys.path:
 from src.config import config
 
 
-# --------------------------------------------------------------------------- train
 def cmd_train(args: argparse.Namespace) -> None:
     from src.train import run_training
 
@@ -45,7 +44,7 @@ def cmd_train(args: argparse.Namespace) -> None:
         print(">> Smoke-train: small subset, fast end-to-end check.")
     else:
         epochs = args.epochs or config.epochs
-        max_train_images = args.max_train_images  # None -> all images
+        max_train_images = args.max_train_images
         bleu_eval_images = 400
         print(">> Full training run.")
 
@@ -67,10 +66,7 @@ def cmd_train(args: argparse.Namespace) -> None:
     print(f"Saved vocabulary  -> {config.vocab_path}")
 
 
-# ------------------------------------------------------------------------- caption
 def _load_model_for_inference():
-    import torch  # noqa: F401
-
     from src.data.vocabulary import Vocabulary
     from src.models.caption_model import CaptioningModel
     from src.utils import load_checkpoint
@@ -116,7 +112,6 @@ def cmd_caption(args: argparse.Namespace) -> None:
     print(f"Caption:    {caption}")
 
 
-# ------------------------------------------------------------------------ evaluate
 def cmd_evaluate(args: argparse.Namespace) -> None:
     from src.data.preprocess import load_captions
     from src.evaluate import evaluate_all
@@ -150,7 +145,6 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
         print(f"  {name:8s}: {val:.4f}")
 
 
-# ---------------------------------------------------------------------------- main
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Image captioning (Show, Attend and Tell) - simple runner.",

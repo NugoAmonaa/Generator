@@ -60,7 +60,7 @@ def train_one_epoch(
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(device_type="cuda", enabled=use_amp):
             preds, caps_sorted, decode_lengths, alphas, _ = model(images, captions, lengths)
-            targets = caps_sorted[:, 1:]  # everything after <start>
+            targets = caps_sorted[:, 1:]
 
             preds_packed = pack_padded_sequence(
                 preds, decode_lengths, batch_first=True
@@ -70,7 +70,6 @@ def train_one_epoch(
             ).data
 
             loss = criterion(preds_packed, targets_packed)
-            # Doubly stochastic attention regularization.
             loss = loss + cfg.alpha_c * ((1.0 - alphas.sum(dim=1)) ** 2).mean()
 
         if use_amp:
@@ -188,7 +187,6 @@ def run_training(
     device = cfg.resolve_device()
     epochs = epochs if epochs is not None else cfg.epochs
 
-    # --- data ---
     splits, image_to_caps, stats = build_splits(cfg, save=True)
     if max_train_images is not None:
         splits = dict(splits)
@@ -205,9 +203,8 @@ def run_training(
 
     train_loader, val_loader = build_dataloaders(vocab, splits, image_to_caps, cfg)
 
-    # --- model / optim ---
     model = CaptioningModel(len(vocab), cfg).to(device)
-    model.vocab = vocab  # attach for inference convenience
+    model.vocab = vocab
     params = [{"params": filter(lambda p: p.requires_grad, model.decoder.parameters()),
                "lr": cfg.decoder_lr}]
     if cfg.fine_tune_encoder:

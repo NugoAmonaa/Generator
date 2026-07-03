@@ -31,7 +31,6 @@ class CaptioningModel(nn.Module):
         encoder_out = self.encoder(images)
         return self.decoder(encoder_out, encoded_captions, caption_lengths)
 
-    # ------------------------------------------------------------- trainable
     def trainable_parameters(self):
         return (p for p in self.parameters() if p.requires_grad)
 

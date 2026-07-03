@@ -1,6 +1,5 @@
 """Inference: caption generation via greedy decoding or beam search.
 
-Exposes ``generate_caption(image_path, model) -> str`` as required by the assignment.
 The model is expected to be a :class:`CaptioningModel`; the vocabulary is taken from the
 model (if attached as ``model.vocab``), an explicit argument, or loaded from the config
 path.
@@ -39,7 +38,7 @@ def greedy_decode(
 ) -> Tuple[List[str], List]:
     """Greedy decoding. Returns (words, alphas)."""
     model.eval()
-    encoder_out = model.encoder(image.to(device))   # (1, num_pixels, encoder_dim)
+    encoder_out = model.encoder(image.to(device))
     decoder = model.decoder
 
     h, c = decoder.init_hidden_state(encoder_out)
@@ -48,7 +47,7 @@ def greedy_decode(
     words: List[str] = []
     alphas: List = []
     for _ in range(max_len):
-        emb = decoder.embedding(prev)                # (1, embed_dim)
+        emb = decoder.embedding(prev)
         logits, alpha, h, c = decoder.step(emb, encoder_out, h, c)
         nxt = int(logits.argmax(dim=1).item())
         alphas.append(alpha.squeeze(0).cpu().tolist())
@@ -68,17 +67,16 @@ def beam_search_decode(
     """Beam search decoding. Returns (words, alphas) for the best completed sequence."""
     model.eval()
     k = beam_size
-    encoder_out = model.encoder(image.to(device))     # (1, num_pixels, encoder_dim)
+    encoder_out = model.encoder(image.to(device))
     num_pixels = encoder_out.size(1)
     encoder_dim = encoder_out.size(2)
     decoder = model.decoder
 
-    # Expand to k copies.
     encoder_out = encoder_out.expand(k, num_pixels, encoder_dim)
 
     seqs = torch.full((k, 1), vocab.start_idx, dtype=torch.long, device=device)
     top_scores = torch.zeros(k, 1, device=device)
-    seqs_alpha = [[[]] for _ in range(k)]  # per-beam list of alpha vectors
+    seqs_alpha = [[[]] for _ in range(k)]
 
     h, c = decoder.init_hidden_state(encoder_out)
 
@@ -88,14 +86,14 @@ def beam_search_decode(
 
     step = 1
     while True:
-        prev = seqs[:, -1]                              # (k,)
-        emb = decoder.embedding(prev)                   # (k, embed_dim)
+        prev = seqs[:, -1]
+        emb = decoder.embedding(prev)
         logits, alpha, h, c = decoder.step(emb, encoder_out, h, c)
-        log_probs = torch.log_softmax(logits, dim=1)    # (k, vocab)
+        log_probs = torch.log_softmax(logits, dim=1)
         scores = top_scores.expand_as(log_probs) + log_probs
 
         if step == 1:
-            # All beams identical at the first step.
+            # All beams are identical at the first step, so only expand one.
             top_scores, top_words = scores[0].topk(k, dim=0)
         else:
             top_scores, top_words = scores.view(-1).topk(k, dim=0)
@@ -129,7 +127,6 @@ def beam_search_decode(
 
         step += 1
         if step > max_len:
-            # Force-complete the remaining beams.
             for i in range(len(seqs)):
                 complete_seqs.append(seqs[i].tolist())
                 complete_scores.append(float(top_scores[i].item()))
@@ -139,7 +136,7 @@ def beam_search_decode(
     if not complete_seqs:
         return [], []
 
-    # Length-normalize to avoid favoring short captions.
+    # Length-normalize the scores so short captions are not unfairly preferred.
     best = max(
         range(len(complete_seqs)),
         key=lambda i: complete_scores[i] / max(len(complete_seqs[i]), 1),
@@ -150,12 +147,11 @@ def beam_search_decode(
     specials = {vocab.start_idx, vocab.end_idx, vocab.pad_idx}
     words: List[str] = []
     kept_alphas: List = []
-    # alphas[j] corresponds to the token produced at position j (skip the <start>).
     for pos, idx in enumerate(seq):
         if idx in specials:
             continue
         words.append(vocab.idx2word.get(int(idx), vocab.unk_token))
-        a_pos = pos  # seqs_alpha gained one entry per generated step starting at index 1
+        a_pos = pos
         if a_pos < len(alphas):
             kept_alphas.append(alphas[a_pos])
 
@@ -173,7 +169,6 @@ def generate_caption(
 ):
     """Take a path to an image and return a generated caption string.
 
-    Satisfies the required signature ``generate_caption(image_path, model) -> str``.
     When ``return_attention`` is True, returns ``(caption, words, alphas)`` for
     visualization.
     """
